@@ -1,0 +1,74 @@
+# People Counter Configuration File
+
+# Video Processing Settings
+video:
+  input_path: "data/input/sample.mp4"
+  output_path: "data/output/processed.mp4"
+  output_codec: "mp4v"           # Options: mp4v, avc1, XVID, MJPG
+  resize_width: null              # null = original size, or specify pixel width (e.g., 1280)
+  frame_skip: 1                   # Process every Nth frame (1 = all frames, 2 = every other frame)
+
+# YOLOv8 Detection Settings
+detection:
+  model: "yolov8s"                # Options: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  confidence_threshold: 0.5       # Minimum confidence for detections (0.0-1.0)
+  iou_threshold: 0.4              # NMS IoU threshold (0.0-1.0)
+  device: "auto"                  # Options: auto, cpu, cuda, cuda:0
+  person_class_only: true         # Filter for person class (COCO class 0)
+
+# Tracking Settings (SORT Algorithm)
+tracking:
+  algorithm: "sort"               # Options: sort, centroid
+  max_age: 30                     # Max frames to keep track without detection
+  min_hits: 3                     # Min detections before track is confirmed
+  iou_threshold: 0.3              # Min IoU for track-detection matching
+  trajectory_length: 30           # Max positions to store per track
+
+# Counting Line Configuration
+counting_line:
+  start_point: [100, 300]         # [x, y] coordinates of line start
+  end_point: [700, 300]           # [x, y] coordinates of line end
+  cooldown_frames: 30             # Min frames between counts for same track
+  min_distance_threshold: 50      # Min pixels from line to reset crossing state
+  direction_buffer_size: 5        # Frames to confirm direction consistency
+
+# Visualization Settings
+visualization:
+  show_bounding_boxes: true
+  show_track_ids: true
+  show_counting_line: true
+  show_trajectory: true
+  trajectory_length: 10           # Frames of trajectory to display
+  font_scale: 0.6
+  line_thickness: 2
+  colors:
+    bbox: [0, 255, 0]             # Green (BGR format)
+    counting_line: [255, 0, 0]    # Blue (BGR format)
+    trajectory: [255, 255, 0]     # Cyan (BGR format)
+    text: [255, 255, 255]         # White (BGR format)
+    in_count: [0, 255, 0]         # Green for IN count
+    out_count: [0, 0, 255]        # Red for OUT count
+
+# Logging Settings
+logging:
+  enabled: true
+  output_dir: "data/logs"
+  formats: ["csv", "json"]        # Output formats (csv, json, or both)
+  log_detections: false           # Log all detections (can be verbose)
+  log_frame_stats: true           # Log per-frame statistics
+  log_crossings: true             # Log crossing events
+  buffer_size: 100                # Write to disk every N events
+
+# Performance Settings
+performance:
+  use_gpu: true                   # Use GPU if available
+  num_threads: 4                  # For CPU processing
+  batch_size: 1                   # Frames per inference batch
+  display_fps: true               # Show FPS in output
+
+# GUI Settings
+gui:
+  window_width: 1200
+  window_height: 800
+  preview_fps: 30                 # Max FPS for preview update
+  enable_real_time_plot: true     # Enable real-time count plotting

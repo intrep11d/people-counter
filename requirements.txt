@@ -1,0 +1,26 @@
+# Core Dependencies
+ultralytics>=8.0.0        # YOLOv8 implementation
+opencv-python>=4.8.0      # Computer vision operations
+numpy>=1.24.0             # Numerical operations
+torch>=2.0.0              # PyTorch (YOLOv8 backend)
+torchvision>=0.15.0       # Vision utilities
+
+# Tracking
+scipy>=1.10.0             # For Hungarian algorithm in tracking
+filterpy>=1.4.5           # Kalman filter for object tracking
+
+# Data handling
+pandas>=2.0.0             # DataFrame operations for logging
+python-dateutil>=2.8.2    # Timestamp handling
+
+# GUI (tkinter is built-in)
+pillow>=10.0.0            # Image handling in GUI
+matplotlib>=3.7.0         # Real-time plotting in GUI
+
+# Configuration
+pyyaml>=6.0               # YAML config file parsing
+jsonschema>=4.17.0        # Config validation
+
+# Optional but recommended
+tqdm>=4.65.0              # Progress bars
+colorama>=0.4.6           # Colored console output

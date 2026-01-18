@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "People Counter Configuration",
+  "type": "object",
+  "required": ["video", "detection", "tracking", "counting_line", "visualization", "logging", "performance"],
+  "properties": {
+    "video": {
+      "type": "object",
+      "properties": {
+        "input_path": { "type": "string" },
+        "output_path": { "type": "string" },
+        "output_codec": { "type": "string", "enum": ["mp4v", "avc1", "XVID", "MJPG"] },
+        "resize_width": { "type": ["integer", "null"], "minimum": 320 },
+        "frame_skip": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string", "enum": ["yolov8n", "yolov8s", "yolov8m", "yolov8l", "yolov8x"] },
+        "confidence_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "iou_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "device": { "type": "string", "enum": ["auto", "cpu", "cuda", "cuda:0"] },
+        "person_class_only": { "type": "boolean" }
+      }
+    },
+    "tracking": {
+      "type": "object",
+      "properties": {
+        "algorithm": { "type": "string", "enum": ["sort", "centroid"] },
+        "max_age": { "type": "integer", "minimum": 1 },
+        "min_hits": { "type": "integer", "minimum": 1 },
+        "iou_threshold": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "trajectory_length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "counting_line": {
+      "type": "object",
+      "properties": {
+        "start_point": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "end_point": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "cooldown_frames": { "type": "integer", "minimum": 0 },
+        "min_distance_threshold": { "type": "integer", "minimum": 0 },
+        "direction_buffer_size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "visualization": {
+      "type": "object",
+      "properties": {
+        "show_bounding_boxes": { "type": "boolean" },
+        "show_track_ids": { "type": "boolean" },
+        "show_counting_line": { "type": "boolean" },
+        "show_trajectory": { "type": "boolean" },
+        "trajectory_length": { "type": "integer", "minimum": 1 },
+        "font_scale": { "type": "number", "minimum": 0.1 },
+        "line_thickness": { "type": "integer", "minimum": 1 },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "bbox": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+            "counting_line": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+            "trajectory": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+            "text": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+            "in_count": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 },
+            "out_count": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 255 }, "minItems": 3, "maxItems": 3 }
+          }
+        }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "output_dir": { "type": "string" },
+        "formats": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["csv", "json"] }
+        },
+        "log_detections": { "type": "boolean" },
+        "log_frame_stats": { "type": "boolean" },
+        "log_crossings": { "type": "boolean" },
+        "buffer_size": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "use_gpu": { "type": "boolean" },
+        "num_threads": { "type": "integer", "minimum": 1 },
+        "batch_size": { "type": "integer", "minimum": 1 },
+        "display_fps": { "type": "boolean" }
+      }
+    },
+    "gui": {
+      "type": "object",
+      "properties": {
+        "window_width": { "type": "integer", "minimum": 640 },
+        "window_height": { "type": "integer", "minimum": 480 },
+        "preview_fps": { "type": "integer", "minimum": 1 },
+        "enable_real_time_plot": { "type": "boolean" }
+      }
+    }
+  }
+}
